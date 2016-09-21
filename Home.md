@@ -1,0 +1,13 @@
+Welcome to the 2016fallcpa wiki!
+
+2016fallcpa 為 2016Fall CP 計算機程式課程甲班的分組評量倉儲, 各分組的倉儲按照組序, 分別以 g1, g2, g3... 作為代號, 納入作為 submodules.
+
+其中 g100 有兩名成員 scrum-1 與 scrum-2, 主要用來測試與示範相關功能之用.
+
+在 2016fallcpa 倉儲中設定 g100 子模組的流程:
+
+1. git clone 2016fallcpa 倉儲到近端
+2. 已知 g100 的組長為 scrum-1, 且 scrum-1 已經配合<a href="http://chiamingyen.github.io/kmolab/blog/ji-suan-ji-cheng-shi-yi.html">課程評分規劃</a>, 在其帳號下建立 https://github.com/scrum-1/2016fallcp_ag100 分組倉儲
+3. 2016fallcpa 的擁有者在近端 git clone 2016fallcpa 倉儲後, 更換目錄進入 2016fallcpa, 利用 git branch gh-pages 建立分支, 然後以 git checkout gh-pages 簽出分支版本資料 (或稱切換分支), 然後執行 git submodule add https://github.com/scrum-1/2016fallcp_ag100 g100, 就可以將 ag100 倉儲納入 g100 子目錄中, 且新增 .gitmodules 模組設定檔, 而且在 .git/config 與 .git/module 目錄中新增子模組相關設定資料.
+4. 假如任何人希望 git clone 帶有子模組的倉儲, 則必須在 git clone 後執行 git submodule init, 啟始子模組, 然後利用 git submodule update 取下子模組的對應版本資料 (對應版本紀錄在 .git/modules/g100/refs/heads/master 檔案中.
+5. 假如帶有子模組的倉儲管理者, 希望更新某一子模組的對應版本, 則必須先確定倉儲分支, 然後 cd 到子模組目錄中, 利用 git pull 後, 然後回到上層倉儲進行版本的提交推送. 假如希望將所有子模組的對應版本更新到目前最新提交, 則使用 git pull origin gh-pages --recursive-submodules, 當然若想拉回 master 分支, 則使用 git pull origin master --recursive-submodules

@@ -15,3 +15,15 @@ Welcome to the 2016fallcpa wiki!
 7. 當利用上述指令完成更新子模組的對應版本之後, 必須進行提交推送, 將改版資料送到遠端, 之後則透過 git submodule update --init --recursive 將此對應版本的子模組取到近端, 其中因為子模組中還有子模組, 而此更新對這些新加入的子子模組並沒有 --init, 因此下子模組更新時, 要納入 --init
 
 計算機程式甲班分組評量網頁: https://mdecourse.github.io/2016fallcpa/
+
+在近端, 取下某一倉儲的所有資料, 包括子模組與子模組下的子子模組等:
+
+git clone repos-url
+
+cd repos_dir
+
+git submodule update --init --recursive
+
+或者直接
+
+git clone --recursive repos-url
